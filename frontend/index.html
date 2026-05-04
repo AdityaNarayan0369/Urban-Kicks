@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Urban Kicks | Streetwear</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="top-bar">
+        <div class="logo"><strong>UK</strong> Urban Kicks</div>
+
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search on Urban Kicks" onkeyup="handleSearch()" />
+        </div>
+
+        <div class="nav-icons">
+          <span>♡</span>
+          <span id="orders-nav-btn" onclick="openOrdersPage()" style="display: none; cursor: pointer; margin-right: 15px;">📦 Orders</span>
+          <span class="cart-icon" onclick="openCartPage()">🛍️</span>
+          <span id="auth-nav-btn" onclick="toggleLogin()">Sign In</span>
+        </div>
+      </div> <div class="gender-toggle">
+        <button class="gender-btn active" onclick="setGender('men')">
+          MEN
+        </button>
+        <button class="gender-btn" onclick="setGender('women')">WOMEN</button>
+      </div>
+
+      <nav class="category-nav">
+        <a href="#" class="active" onclick="filterCategory('all', event)">All</a>
+        <a href="#" onclick="filterCategory('tops', event)">Tops</a>
+        <a href="#" onclick="filterCategory('bottoms', event)">Bottoms</a>
+        <a href="#" onclick="filterCategory('shoes', event)">Shoes</a>
+        <a href="#" onclick="filterCategory('accessories', event)">Accessories</a>
+      </nav>
+    </header>
+
+    <main>
+      <div id="product-container" class="grid-layout"></div>
+
+      <div id="cart-page" class="cart-page" style="display: none">
+        <div class="breadcrumb">Home > <strong>Cart</strong></div>
+
+        <div id="empty-cart-msg" class="empty-state" style="display: none">
+          <h2>Your cart is empty</h2>
+
+          <button class="black-btn" onclick="showShop()">
+            Continue Shopping
+          </button>
+        </div>
+
+        <div id="cart-content">
+          <div class="cart-layout">
+            <div class="cart-items-container">
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th style="text-align: left">Product</th>
+
+                    <th>Price</th>
+
+                    <th>Quantity</th>
+
+                    <th>Total</th>
+
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="cart-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="cart-summary">
+              <h3>Order Summary</h3>
+
+              <div class="summary-row">
+                <span>Subtotal</span>
+
+                <span id="cart-subtotal">₹ 0.00</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Shipping</span>
+
+                <span>Free</span>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-row total">
+                <span>Total</span>
+
+                <span id="cart-total">₹ 0.00</span>
+              </div>
+
+              <button class="checkout-btn" onclick="processCheckout()">PROCEED TO CHECKOUT</button>
+
+              <button class="continue-btn" onclick="showShop()">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="orders-page" class="cart-page" style="display: none">
+        <div class="breadcrumb">
+          <span class="back-link" onclick="showShop()">Home</span> > <strong>My Orders</strong>
+        </div>
+        
+        <h2 style="margin-bottom: 30px; font-size: 24px;">Order History</h2>
+        
+        <div id="orders-container">
+          </div>
+      </div>
+      <div
+        id="product-detail-view"
+        class="product-detail-container"
+        style="display: none"
+      >
+        <div class="breadcrumb">
+          <span class="back-link" onclick="showShop()">Home</span> >
+          <span id="detail-category">Category</span> >
+          <strong id="detail-name">Product Name</strong>
+        </div>
+
+        <div class="detail-layout">
+          <div class="detail-images">
+            <img id="detail-img-main" src="" alt="Product Image" />
+
+            <img id="detail-img-secondary" src="" alt="Product Image" />
+          </div>
+
+          <div class="detail-info">
+            <span id="detail-brand" class="detail-brand">Brand Name</span>
+
+            <h1 id="detail-title">Product Title</h1>
+
+            <div class="price-area">
+              <span id="detail-price" class="detail-price">₹ 0.00</span>
+
+              <span class="tax-note">MRP incl. of all taxes</span>
+            </div>
+
+            <div class="selector-group">
+              <label>COLOURS</label>
+
+              <div class="color-option selected"></div>
+            </div>
+
+            <div class="selector-group">
+              <label>SIZE</label>
+
+             <div class="size-options">
+              <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
+              <button class="size-btn" onclick="selectSize(this, 'M')">M</button>
+              <button class="size-btn" onclick="selectSize(this, 'L')">L</button>
+              <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+              <button class="size-btn" onclick="selectSize(this, 'XXL')">XXL</button>
+            </div>
+            </div>
+
+            <button class="add-to-bag-btn" id="detail-add-btn">
+              ADD TO CART
+            </button>
+
+            <div class="features-row">
+              <div class="feature-item">
+                <span>🚚</span>
+
+                <p>Free shipping</p>
+              </div>
+
+              <div class="feature-item">
+                <span>📦</span>
+
+                <p>Easy Returns</p>
+              </div>
+
+              <div class="feature-item">
+                <span>✨</span>
+
+                <p>Fresh Fashion</p>
+              </div>
+            </div>
+
+            <div class="details-accordion">
+              <div class="accordion-header">
+                <span>Product Details and Overview</span>
+
+                <span>^</span>
+              </div>
+
+              <div class="accordion-content">
+                <p>
+                  <strong>Description:</strong> Premium quality streetwear
+                  designed for comfort and style.
+                </p>
+
+                <p><strong>Net Quantity:</strong> 1</p>
+
+                <p><strong>Care Instruction:</strong> Machine Wash Cold</p>
+
+                <p><strong>Marketed By:</strong> Urban Kicks</p>
+
+                <p><strong>Country Of Origin:</strong> India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column brand-column">
+          <div class="logo"><strong>UK</strong> Urban Kicks</div>
+
+          <p class="footer-tagline">
+            Step into style with Urban Kicks - your destination for premium
+            footwear and apparel.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>SHOP</h3>
+
+          <ul>
+            <li><a href="#" onclick="filterCategory('tops')">Tops</a></li>
+
+            <li><a href="#" onclick="filterCategory('bottoms')">Bottoms</a></li>
+
+            <li><a href="#" onclick="filterCategory('shoes')">Shoes</a></li>
+
+            <li>
+              <a href="#" onclick="filterCategory('accessories')"
+                >Accessories</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-column contact-column">
+          <h3>CONTACT</h3>
+
+          <p>Aditya commercial, Muzffarnagar, Uttar Pardesh</p>
+
+          <p>+91 82958723</p>
+
+          <p>info@urbankicks.in</p>
+
+          <div class="social-links">
+            <a href="#">Instagram</a>
+
+            <a href="#">Facebook</a>
+
+            <a href="#">Twitter</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Urban Kicks. All rights reserved.</p>
+
+        <div class="policy-links">
+          <a href="#">Returns Policy</a>
+
+          <a href="#">Shipping Policy</a>
+
+          <a href="#">Privacy Policy</a>
+
+          <a href="#">Terms of Service</a>
+          <a href="http://127.0.0.1:5001/admin/" target="_blank" id="admin-link" style="display: none; color: #dc3545; margin-left: 15px;">
+  <i class="fas fa-lock"></i> Admin Login
+</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="login-sidebar" class="login-sidebar">
+      <div class="login-header">
+        <span class="close-btn" onclick="toggleLogin()">&times;</span>
+      </div>
+
+      <div class="login-content">
+        <h2 id="auth-title">Sign In to Urban Kicks</h2>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Password" required />
+          <a href="#" onclick="showResetForm()" style="font-size: 12px; color: #666; display: block; margin-bottom: 15px; text-align: right;">Forgot Password?</a>
+
+          <button type="submit" class="signin-btn">Sign In</button>
+        </form>
+
+        <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+            <label for="reg-username">Choose Username</label>
+            <input type="text" id="reg-username" placeholder="Enter new username" required style="width: 100%; padding: 10px; margin-bottom: 10px;" />
+
+            <label for="reg-password">Choose Password</label>
+            <input type="password" id="reg-password" placeholder="Create password" required style="width: 100%; padding: 10px; margin-bottom: 10px;" />
+
+            <label for="reg-security">Security Question: What city were you born in?</label>
+            <input type="text" id="reg-security" placeholder="Enter secret answer" required style="width: 100%; padding: 10px; margin-bottom: 15px;" />
+
+            <button type="submit" class="signin-btn" style="width: 100%; padding: 10px; background: black; color: white; cursor: pointer;">Sign Up</button>
+        </form>
+
+        <form id="reset-form" style="display: none;">
+            <label>Username</label>
+            <input type="text" id="reset-username" placeholder="Enter your username" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+            
+            <label>Security Question: What city were you born in?</label>
+            <input type="text" id="reset-security-answer" placeholder="Enter secret answer" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+            
+            <label>New Password</label>
+            <input type="password" id="reset-new-password" placeholder="Enter new password" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+            
+            <button type="button" onclick="handlePasswordReset()" style="width: 100%; padding: 10px; background: black; color: white; cursor: pointer;">Update Password</button>
+            
+            <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+                Remembered it? <a href="#" onclick="showLoginForm()">Back to Login</a>
+            </p>
+        </form>
+
+        <p id="auth-toggle-text" style="text-align: center; margin-top: 15px; font-size: 13px; color: #666;">
+          Don't have an account? <span onclick="toggleAuthMode()" style="color: #000; font-weight: bold; cursor: pointer; text-decoration: underline;">Sign Up</span>
+        </p>
+
+        <button type="button" class="google-btn" style="width: 100%; padding: 10px; background: white; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style="width: 18px;">
+            Sign In with Google
+        </button>
+
+      </div>
+    
+    </div>
+
+    <div id="overlay" class="overlay" onclick="toggleLogin()"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

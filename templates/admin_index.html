@@ -1,0 +1,54 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container" style="margin-top: 50px;">
+    <h1 style="color: #2c3e50; font-weight: bold; margin-bottom: 10px;">Welcome to the Urban Kicks Dashboard</h1>
+    <p style="font-size: 18px; color: #7f8c8d; margin-bottom: 40px;">Here is a live overview of your business data.</p>
+
+    <div class="row">
+        <div class="col-md-3">
+            <a href="/admin/order/" style="text-decoration: none;">
+                <div class="card text-white bg-primary mb-3" style="border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div class="card-header" style="font-size: 16px; font-weight: bold;">Total Orders</div>
+                    <div class="card-body">
+                        <h2 class="card-title" style="font-size: 40px; margin: 0;">{{ orders }}</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/order/" style="text-decoration: none;">
+                <div class="card text-white bg-success mb-3" style="border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div class="card-header" style="font-size: 16px; font-weight: bold;">Total Revenue</div>
+                    <div class="card-body">
+                        <h2 class="card-title" style="font-size: 40px; margin: 0;">₹ {{ revenue }}</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/product/" style="text-decoration: none;">
+                <div class="card text-white bg-info mb-3" style="border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div class="card-header" style="font-size: 16px; font-weight: bold;">Catalog Items</div>
+                    <div class="card-body">
+                        <h2 class="card-title" style="font-size: 40px; margin: 0;">{{ products }}</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/user/" style="text-decoration: none;">
+                <div class="card text-white bg-warning mb-3" style="border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div class="card-header" style="font-size: 16px; font-weight: bold;">Registered Users</div>
+                    <div class="card-body">
+                        <h2 class="card-title" style="font-size: 40px; margin: 0;">{{ users }}</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
